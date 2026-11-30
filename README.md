@@ -137,3 +137,22 @@ on Kaggle, released CC0 1.0. The source CSVs are committed under `data/source/`.
 `LICENSE`.
 
 Built by [Milestone BI](https://milestonebi.com/workforce-analytics/).
+
+### Metric definitions: the model documents itself
+
+![Metric definitions page](screenshots/definitions.png)
+
+The last page is a data dictionary nobody maintains. Three calculated tables read the model's own
+metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure with the
+description stored on it, its formula line by line, the measures it is built from and everything
+that calls it. Pick a measure and it says what else moves if that measure changes.
+
+- 128 measures, all with a written description (63 had none before this page). The
+  build fails on a measure without one.
+- 279 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 279.
+- The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
+  in a single cell cannot scroll.
+
+The page is a kit, `etl/milestone_dictionary.py`; the per-report part is `etl/definitions_config.py`.
+

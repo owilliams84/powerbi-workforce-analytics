@@ -37,6 +37,7 @@ table Metrics
 		formatString: #,0.0
 		lineageTag: 6738e2b3-5b0a-591a-aa2f-539f5a29268f
 
+	/// People whose start date falls in the period: a count of joiner rows in the Movement table.
 	measure Joiners = CALCULATE(COUNTROWS('Movement'), KEEPFILTERS('Movement'[Movement] = "Joiner"))
 		formatString: #,0
 		lineageTag: 4575495a-6c57-57dc-b550-92c53aaa59f6
@@ -47,6 +48,7 @@ table Metrics
 		formatString: #,0
 		lineageTag: a42ffc4c-8839-5e95-a12f-7afc960c7d1f
 
+	/// Joiners less leavers in the period.
 	measure 'Net Change' = [Joiners] - [Leavers]
 		formatString: #,0;-#,0;0
 		lineageTag: 8604c742-0f02-58c0-b9c9-8b632f442116
@@ -56,6 +58,7 @@ table Metrics
 		formatString: #,0
 		lineageTag: c511c438-317c-5dde-a412-bbeba61aea66
 
+	/// Voluntary leavers divided by all leavers in the period.
 	measure 'Voluntary Share %' = DIVIDE([Voluntary Leavers], [Leavers])
 		formatString: 0.0%
 		lineageTag: 711b9081-b77a-5b73-9976-82ed3198973c
@@ -82,10 +85,12 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: a83e77e9-e888-5d86-b1bc-cb7932e4a634
 
+	/// Leavers in the twelve months ending on the last date in view.
 	measure 'Leavers 12M' = CALCULATE([Leavers], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH))
 		formatString: #,0
 		lineageTag: 26fe2476-8b99-5e39-8a60-4a2add442337
 
+	/// Mean of the month-end headcounts in the twelve months ending on the last date in view.
 	measure 'Average Headcount 12M' = CALCULATE([Average Headcount], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -12, MONTH))
 		formatString: #,0.0
 		lineageTag: a73d310e-9a20-59c4-b5cf-c8d6ae1a9ab5
@@ -113,6 +118,7 @@ table Metrics
 		formatString: #,0
 		lineageTag: d04135f8-207e-5646-bfd8-df3c4fc83f63
 
+	/// Survey responses dated when the person was not employed: before they started or after they left.
 	measure 'Surveys Outside Employment' = CALCULATE(COUNTROWS('Engagement'), KEEPFILTERS('Engagement'[In Employment] = "No"))
 		formatString: #,0
 		lineageTag: 50a3eebc-ac7d-50de-b06d-1a5a153f2229
@@ -129,10 +135,12 @@ table Metrics
 		formatString: 0.00
 		lineageTag: 958db8ac-30c2-5c0d-a800-318716c04dc9
 
+	/// Mean satisfaction score from survey responses dated while the person was employed.
 	measure 'Satisfaction Score' = CALCULATE(AVERAGE('Engagement'[Satisfaction]), KEEPFILTERS('Engagement'[In Employment] = "Yes"))
 		formatString: 0.00
 		lineageTag: 54345748-8954-557d-9cf0-cf355254e6a5
 
+	/// Mean work-life balance score from survey responses dated while the person was employed.
 	measure 'Work-Life Balance Score' = CALCULATE(AVERAGE('Engagement'[Work-Life Balance]), KEEPFILTERS('Engagement'[In Employment] = "Yes"))
 		formatString: 0.00
 		lineageTag: b40c85d4-1a4e-5814-a342-3772adc25137
@@ -142,14 +150,17 @@ table Metrics
 		formatString: #,0
 		lineageTag: 4e9af443-3ef4-51fb-93ed-58b7f6666a24
 
+	/// Training records dated when the person was not employed.
 	measure 'Training Records Outside Employment' = CALCULATE(COUNTROWS('Training'), KEEPFILTERS('Training'[In Employment] = "No"))
 		formatString: #,0
 		lineageTag: 5f411ff9-42f3-55dc-9f26-1f0784933c92
 
+	/// Cost of training records dated while the person was employed.
 	measure 'Training Cost' = CALCULATE(SUM('Training'[Cost]), KEEPFILTERS('Training'[In Employment] = "Yes"))
 		formatString: \$#,0
 		lineageTag: cc458a39-7798-5a8b-b24b-d990a790bd02
 
+	/// Cost of every training record, including those dated outside the person's employment.
 	measure 'Training Cost (all records)' = SUM('Training'[Cost])
 		formatString: \$#,0
 		lineageTag: 1304473c-b8bb-573f-b4b8-04fa930457e9
@@ -159,10 +170,12 @@ table Metrics
 		formatString: \$#,0
 		lineageTag: 075f0fe5-13db-51c2-b3ed-d8e30dd60136
 
+	/// Training cost dated outside employment, divided by the cost of all training records.
 	measure 'Unattributable Cost %' = DIVIDE([Training Cost Outside Employment], [Training Cost (all records)])
 		formatString: 0.0%
 		lineageTag: 410d5279-41bd-5cb2-9299-8c88dbeb76a3
 
+	/// Days of training from records dated while the person was employed.
 	measure 'Training Days' = CALCULATE(SUM('Training'[Days]), KEEPFILTERS('Training'[In Employment] = "Yes"))
 		formatString: #,0
 		lineageTag: 4bfa9734-667f-521d-ba66-ddd204fa58ae
@@ -176,6 +189,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 2552d7d2-d47e-5bd0-a1fd-585d2c0cee85
 
+	/// Training cost divided by training records, both counting in-employment records only.
 	measure 'Cost per Record' = DIVIDE([Training Cost], [Training Records])
 		formatString: \$#,0
 		lineageTag: d496e6a3-2e14-5399-a667-6f964f6b2a16
@@ -185,6 +199,7 @@ table Metrics
 		formatString: #,0
 		lineageTag: 5dc8fc46-5af9-5fe3-85d3-fd82a988cf0a
 
+	/// Status conflicts divided by all employee records.
 	measure 'Status Conflict Rate %' = DIVIDE([Status Conflicts], [Employees])
 		formatString: 0.0%
 		lineageTag: b59758e6-9ff3-53a7-ae4c-7009eae5dcf2

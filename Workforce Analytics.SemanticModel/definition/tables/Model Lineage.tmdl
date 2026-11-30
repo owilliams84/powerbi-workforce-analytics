@@ -1,0 +1,76 @@
+/// One row per (item, item it calls). Found by searching each formula for the other
+/// item: '[Name]' for a measure, 'Name(' for a function. A measure's count is reduced by
+/// the times that text is really a column of the same name: SUM(Sales[Sales]) contains
+/// '[Sales]' and is not a call to the Sales measure.
+table 'Model Lineage'
+	lineageTag: aa334e5a-db99-5cdb-aa9d-73739f7b31a8
+
+	column Item
+		dataType: string
+		lineageTag: 801337da-efd0-581e-bf05-92a08d46dee3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Item]
+
+	column Uses
+		dataType: string
+		lineageTag: c7f9001b-d9e0-5548-8f1e-181ab1adedff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Uses]
+
+	column 'Uses Kind'
+		dataType: string
+		lineageTag: 72ba287b-0e79-5515-b9d6-2f5ea48b1bad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Uses Kind]
+
+	partition 'Model Lineage' = calculated
+		mode: import
+		source =
+				VAR Items =
+				    SELECTCOLUMNS(
+				        INFO.VIEW.MEASURES(),
+				        "@Item", [Name],
+				        "@Kind", "Measure",
+				        "@Folder", IF(LEN([DisplayFolder]) = 0, [Table], [DisplayFolder]),
+				        "@Description", [Description],
+				        "@Formula", [Expression],
+				        "@Category", [DataCategory],
+				        "@Token", "[" & [Name] & "]"
+				    )
+				VAR Callers = SELECTCOLUMNS(Items, "@Caller", [@Item], "@Body", [@Formula])
+				VAR Called = SELECTCOLUMNS(Items, "@Uses", [@Item], "@UsesKind", [@Kind], "@Find", [@Token])
+				VAR MeasureNames = SELECTCOLUMNS(INFO.VIEW.MEASURES(), "@M", [Name])
+				VAR SameNameColumns =
+				    SELECTCOLUMNS(
+				        FILTER(INFO.VIEW.COLUMNS(), [Name] IN MeasureNames),
+				        "@Table", [Table],
+				        "@Column", [Name]
+				    )
+				VAR Calls =
+				    FILTER(
+				        CROSSJOIN(Callers, Called),
+				        VAR Body = [@Body]
+				        VAR Used = [@Uses]
+				        VAR Find = [@Find]
+				        VAR Mentions = DIVIDE(LEN(Body) - LEN(SUBSTITUTE(Body, Find, "")), LEN(Find))
+				        VAR AsColumn =
+				            IF(
+				                [@UsesKind] = "Measure",
+				                SUMX(
+				                    FILTER(SameNameColumns, [@Column] = Used),
+				                    VAR Bare = [@Table] & Find
+				                    VAR Quoted = "'" & [@Table] & "'" & Find
+				                    RETURN
+				                        DIVIDE(LEN(Body) - LEN(SUBSTITUTE(Body, Bare, "")), LEN(Bare)) + DIVIDE(LEN(Body) - LEN(SUBSTITUTE(Body, Quoted, "")), LEN(Quoted))
+				                )
+				            )
+				        RETURN
+				            [@Caller] <> Used && Mentions - AsColumn > 0
+				    )
+				RETURN
+				    SELECTCOLUMNS(Calls, "Item", [@Caller], "Uses", [@Uses], "Uses Kind", [@UsesKind])
+
+	annotation PBI_Id = 03248c350c235106b843044e62537789

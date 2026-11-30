@@ -33,3 +33,7 @@ relationship 'Employee to Training'
 relationship 'Program to Training'
 	fromColumn: Training.'Program Key'
 	toColumn: Program.'Program Key'
+
+relationship 'Model Dictionary to Model Code'
+	fromColumn: 'Model Code'.Item
+	toColumn: 'Model Dictionary'.Item

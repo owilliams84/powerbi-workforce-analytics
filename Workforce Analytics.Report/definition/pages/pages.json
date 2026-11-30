@@ -6,7 +6,8 @@
     "pgAttrition",
     "pgEngagement",
     "pgQuality",
-    "pgYearOnYear"
+    "pgYearOnYear",
+    "pgDefinitions"
   ],
   "activePageName": "pgGlance"
 }

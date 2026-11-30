@@ -110,6 +110,7 @@ table 'Glance Metrics'
 		dataCategory: ImageUrl
 		lineageTag: d9a96d6c-b32b-5b3a-b92c-732043733ac3
 
+	/// Title of the landing page's headcount by department chart: the largest department and its share of headcount. Says nobody is employed when headcount is zero.
 	measure 'Glance Title Department' =
 			VAR Best = TOPN(1, ADDCOLUMNS(VALUES('Employee'[Department]), "@v", [Headcount]), [@v], DESC, 'Employee'[Department], ASC)
 			VAR BestName = MAXX(Best, 'Employee'[Department])
@@ -118,12 +119,14 @@ table 'Glance Metrics'
 			    IF([Headcount] + 0 = 0, "Nobody employed in this selection", BestName & " holds " & FORMAT(DIVIDE(BestValue, [Headcount]), "0%") & " of the headcount")
 		lineageTag: 60d367c3-4589-5c7c-b288-2ee99dcfdfa7
 
+	/// Title of the landing page's gender donut: the female share of headcount in the selection.
 	measure 'Glance Title Gender' =
 			VAR F = CALCULATE([Headcount], KEEPFILTERS('Employee'[Gender] = "Female")) + 0
 			RETURN
 			    IF([Headcount] + 0 = 0, "Nobody employed in this selection", FORMAT(DIVIDE(F, [Headcount]), "0%") & " of the workforce is female")
 		lineageTag: d17d7dbb-3988-5d2d-9f00-a0c12de7ed71
 
+	/// Title of the landing page's business unit chart: the largest business unit and how many people it holds.
 	measure 'Glance Title Unit' =
 			VAR Best = TOPN(1, ADDCOLUMNS(VALUES('Employee'[Business Unit]), "@v", [Headcount]), [@v], DESC, 'Employee'[Business Unit], ASC)
 			VAR BestName = MAXX(Best, 'Employee'[Business Unit])
@@ -132,6 +135,7 @@ table 'Glance Metrics'
 			    IF([Headcount] + 0 = 0, "Nobody employed in this selection", BestName & " is the largest business unit, " & FORMAT(BestValue, "#,0") & " people")
 		lineageTag: 689e6904-929e-54b1-8c3d-2ccde06c0f1e
 
+	/// Title of the landing page's monthly headcount line: the percentage change on the same month-end a year before, or a plain label when the year before has no figures for those months.
 	measure 'Glance Title Line' =
 			VAR Y = [YoY Year]
 			VAR A = [YoY Headcount] + 0
@@ -142,6 +146,7 @@ table 'Glance Metrics'
 			        "Headcount at each month-end of " & Y)
 		lineageTag: 22383b57-0eaa-5670-ad5b-6cf412e88755
 
+	/// Subtitle of the landing page's headcount line: names the year on screen and the year before (the dashed line), or says the year before has no figures for these months.
 	measure 'Glance Subtitle Line' =
 			VAR Y = [YoY Year]
 			RETURN
@@ -149,6 +154,7 @@ table 'Glance Metrics'
 			        "Month-end headcount; " & (Y - 1) & " has no figures for these months")
 		lineageTag: 31518978-4b66-56b0-809e-5f5fe6837da5
 
+	/// Title of the landing page's employee type donut: the largest employee type and its share of headcount.
 	measure 'Glance Title Type' =
 			VAR Best = TOPN(1, ADDCOLUMNS(VALUES('Employee'[Employee Type]), "@v", [Headcount]), [@v], DESC, 'Employee'[Employee Type], ASC)
 			VAR BestName = MAXX(Best, 'Employee'[Employee Type])
@@ -157,6 +163,7 @@ table 'Glance Metrics'
 			    IF([Headcount] + 0 = 0, "Nobody employed in this selection", BestName & " is the largest group at " & FORMAT(DIVIDE(BestValue, [Headcount]), "0%"))
 		lineageTag: c7d49afc-b73b-5ab1-8894-4ddf15799dcb
 
+	/// Title of the landing page's top five job roles chart: names the role with the most people.
 	measure 'Glance Title Roles' =
 			VAR Best = TOPN(1, ADDCOLUMNS(VALUES('Employee'[Title]), "@v", [Headcount]), [@v], DESC, 'Employee'[Title], ASC)
 			VAR BestName = MAXX(Best, 'Employee'[Title])
@@ -165,9 +172,11 @@ table 'Glance Metrics'
 			    IF([Headcount] + 0 = 0, "Nobody employed in this selection", BestName & " is the largest role")
 		lineageTag: aa31bf50-e636-5da7-a751-8c3af22095bf
 
+	/// Subtitle of the landing page's Most recent hires table, naming the year on screen.
 	measure 'Glance Title Hires' = "The last five people to join in " & [YoY Year]
 		lineageTag: b13f59d2-fdbc-5b1b-ab13-36035a94a2e6
 
+	/// Title of the landing page's turnover by department chart: the department with the highest annualised turnover and its rate. Says nobody left when there is none.
 	measure 'Glance Title Turnover' =
 			VAR Best = TOPN(1, ADDCOLUMNS(VALUES('Employee'[Department]), "@v", [YoY Turnover]), [@v], DESC, 'Employee'[Department], ASC)
 			VAR BestName = MAXX(Best, 'Employee'[Department])
@@ -177,9 +186,11 @@ table 'Glance Metrics'
 			        "Turnover is highest in " & BestName & ", " & FORMAT(BestValue, "0%"))
 		lineageTag: d95b07a8-1926-5f1f-bc4a-70694234ff7a
 
+	/// Subtitle of the landing page's turnover by department chart, naming the months and year the rate covers.
 	measure 'Glance Subtitle Turnover' = "Annualised turnover by department, " & [YoY Span] & " " & [YoY Year]
 		lineageTag: 4c29b79c-2b97-5441-95ca-1a95b2e8edc3
 
+	/// Title of the landing page's performance donut: the most common rating and the share of headcount that holds it.
 	measure 'Glance Title Performance' =
 			VAR Best = TOPN(1, ADDCOLUMNS(VALUES('Employee'[Performance]), "@v", [Headcount]), [@v], DESC, 'Employee'[Performance], ASC)
 			VAR BestName = MAXX(Best, 'Employee'[Performance])
@@ -202,9 +213,11 @@ table 'Glance Metrics'
 		formatString: 0
 		lineageTag: d350c4c2-64b5-5c62-8735-cbf0d1119ef7
 
+	/// Department of the employee on the row in the Most recent hires table. Blank unless the person joined in the year on screen.
 	measure 'Glance Hire Department' = IF(NOT ISBLANK([Glance Hire Joined]), SELECTEDVALUE('Employee'[Department]))
 		lineageTag: 113b7ef1-4963-5616-9101-c41d996caad1
 
+	/// Job title of the employee on the row in the Most recent hires table. Blank unless the person joined in the year on screen.
 	measure 'Glance Hire Role' = IF(NOT ISBLANK([Glance Hire Joined]), SELECTEDVALUE('Employee'[Title]))
 		lineageTag: 65072d2e-6d7e-5c51-83fb-7ce71a814f85
 

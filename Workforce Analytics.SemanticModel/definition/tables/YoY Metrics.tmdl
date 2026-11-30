@@ -7,9 +7,11 @@ table 'YoY Metrics'
 		formatString: 0
 		lineageTag: 29adead8-e964-5243-888b-37b8daf56344
 
+	/// The comparison picked on page 05's button slicer: Prior year or Two years back. Prior year when nothing single is selected.
 	measure 'YoY Choice' = SELECTEDVALUE('YoY Comparison'[Comparison], "Prior year")
 		lineageTag: 1c4e0a6e-5819-5193-9bf1-3b612e265e87
 
+	/// The year the page compares with: one year before the year on screen, or two when Two years back is chosen.
 	measure 'YoY Comparison Year' = [YoY Year] - IF([YoY Choice] = "Two years back", 2, 1)
 		formatString: 0
 		lineageTag: 41ca697e-4b15-5b29-8951-cf218aa0be06
@@ -63,6 +65,7 @@ table 'YoY Metrics'
 		formatString: #,0
 		lineageTag: 6b1084d9-328d-5b90-bb52-580f0c4655a2
 
+	/// Joiners in the window: the months of the year on screen that have a month-end snapshot.
 	measure 'YoY Joiners' =
 			VAR F = [YoY First Month]
 			VAR L = [YoY Last Month]
@@ -71,6 +74,7 @@ table 'YoY Metrics'
 		formatString: #,0
 		lineageTag: 846ec20d-3a1d-5948-96b5-4a0a94320d43
 
+	/// Joiners in the same months of the comparison year. Blank when that year lacks a snapshot for every month in the window.
 	measure 'YoY Joiners Comparison' =
 			VAR CY = [YoY Comparison Year]
 			VAR F = [YoY First Month]
@@ -80,6 +84,7 @@ table 'YoY Metrics'
 		formatString: #,0
 		lineageTag: b6032371-74b9-5683-a718-ea74b89cb5bd
 
+	/// Leavers in the window: the months of the year on screen that have a month-end snapshot.
 	measure 'YoY Leavers' =
 			VAR F = [YoY First Month]
 			VAR L = [YoY Last Month]
@@ -88,6 +93,7 @@ table 'YoY Metrics'
 		formatString: #,0
 		lineageTag: 632da2c6-7feb-5591-a917-4216effa5fd9
 
+	/// Leavers in the same months of the comparison year. Blank when that year lacks a snapshot for every month in the window.
 	measure 'YoY Leavers Comparison' =
 			VAR CY = [YoY Comparison Year]
 			VAR F = [YoY First Month]
@@ -106,6 +112,7 @@ table 'YoY Metrics'
 		formatString: #,0
 		lineageTag: 7ee3a1f8-2d1a-5d25-aa45-537ae4efac61
 
+	/// Leavers who went inside their first year, in the same months of the comparison year. Blank when there is no comparison.
 	measure 'YoY Early Leavers Comparison' =
 			VAR CY = [YoY Comparison Year]
 			VAR F = [YoY First Month]
@@ -124,6 +131,7 @@ table 'YoY Metrics'
 		formatString: #,0.0
 		lineageTag: 8200d7ea-06b8-5b6f-bf3e-ed4d8aa95a0f
 
+	/// Mean of the month-end headcounts in the same months of the comparison year. Blank when there is no comparison.
 	measure 'YoY Average Headcount Comparison' =
 			VAR CY = [YoY Comparison Year]
 			VAR F = [YoY First Month]
@@ -133,6 +141,7 @@ table 'YoY Metrics'
 		formatString: #,0.0
 		lineageTag: 2406f9f3-6609-5784-9709-5992cd8bf9eb
 
+	/// Month-end snapshots in the window, the number of months used to annualise turnover.
 	measure 'YoY Months' =
 			VAR F = [YoY First Month]
 			VAR L = [YoY Last Month]
@@ -141,6 +150,7 @@ table 'YoY Metrics'
 		formatString: 0
 		lineageTag: cb7ce6e0-8819-54a8-8683-2437cb373df7
 
+	/// Month-end snapshots in the same months of the comparison year. Blank when there is no comparison.
 	measure 'YoY Months Comparison' =
 			VAR CY = [YoY Comparison Year]
 			VAR F = [YoY First Month]
@@ -156,6 +166,7 @@ table 'YoY Metrics'
 		formatString: 0.0%
 		lineageTag: 5247a0aa-d9d9-56d6-98a3-8fa7adf0f760
 
+	/// Annualised turnover for the same months of the comparison year: leavers times 12, divided by average headcount times months. Blank when there is no comparison.
 	measure 'YoY Turnover Comparison' = IF([YoY Comparison Available], DIVIDE(([YoY Leavers Comparison] + 0) * 12, [YoY Average Headcount Comparison] * [YoY Months Comparison]))
 		formatString: 0.0%
 		lineageTag: eacc2763-3f94-5878-94e8-79c0200415cb
@@ -170,10 +181,12 @@ table 'YoY Metrics'
 		formatString: +0.0;-0.0;0.0
 		lineageTag: b84fba32-354a-554b-a944-94877c42ad0e
 
+	/// Leavers who went inside their first year, divided by all leavers in the window.
 	measure 'YoY Early Share' = DIVIDE([YoY Early Leavers] + 0, [YoY Leavers])
 		formatString: 0.0%
 		lineageTag: 2dbff84b-0279-59af-b090-c95e92ad4c54
 
+	/// Year-one leavers divided by all leavers, for the same months of the comparison year.
 	measure 'YoY Early Share Comparison' = DIVIDE([YoY Early Leavers Comparison] + 0, [YoY Leavers Comparison])
 		formatString: 0.0%
 		lineageTag: 0a7ffa8d-662c-568a-8885-86644e1b9d9c
@@ -187,22 +200,27 @@ table 'YoY Metrics'
 		formatString: +#,0;-#,0;0
 		lineageTag: 65cc3ce6-57bf-5fe4-b22d-779d5a0f84e0
 
+	/// Headcount at the window's last month-end, for page 05's department table. Blank when there is no comparison year.
 	measure 'Dept Headcount' = IF([YoY Comparison Available], [YoY Headcount])
 		formatString: #,0
 		lineageTag: c6e66a7f-6d6f-5ba7-abd9-fdc08fca121e
 
+	/// Annualised turnover over the window, for page 05's department table. Blank when there is no comparison year.
 	measure 'Dept Turnover' = IF([YoY Comparison Available], [YoY Turnover])
 		formatString: 0.0%
 		lineageTag: 921ca619-cd54-5614-8bbd-37ac3a45ab43
 
+	/// Leavers in the window, for page 05's department table, with zero shown rather than blank. Blank when there is no comparison or the department had nobody in both periods.
 	measure 'Dept Leavers' = IF([YoY Comparison Available] && ([YoY Average Headcount] > 0 || [YoY Average Headcount Comparison] > 0), [YoY Leavers] + 0)
 		formatString: #,0
 		lineageTag: afca6fc2-c0f0-57fc-a33f-ea34ee6cb394
 
+	/// Leavers in the same months of the comparison year, for the department table (its 'was' column). Blank when there is no comparison or the department had nobody in both periods.
 	measure 'Dept Leavers Comparison' = IF([YoY Comparison Available] && ([YoY Average Headcount] > 0 || [YoY Average Headcount Comparison] > 0), [YoY Leavers Comparison] + 0)
 		formatString: #,0
 		lineageTag: df161e35-65c3-5f48-b795-8ca76ec58ec2
 
+	/// Font colour for the turnover change in the department table: red when turnover rose, green otherwise.
 	measure 'Dept Turnover Colour' = IF([YoY Turnover Change] > 0, "#B3261E", "#1E7A4C")
 		lineageTag: f72b6690-02ca-55f5-9b32-1fdb55ff41c4
 
@@ -211,6 +229,7 @@ table 'YoY Metrics'
 		formatString: 0
 		lineageTag: 874a39e7-01d1-541a-9454-e333765cc14b
 
+	/// Number of departments whose annualised turnover rose on the comparison year, among those with headcount in either period. Blank when there is no comparison.
 	measure 'Departments Up' = IF([YoY Comparison Available], COUNTROWS(FILTER(FILTER(ALLSELECTED('Employee'[Department]), [YoY Average Headcount] > 0 || [YoY Average Headcount Comparison] > 0), [YoY Turnover Change] > 0)))
 		formatString: 0
 		lineageTag: 2b296f7e-3d3a-5e5c-abf7-0cf813f8d127
@@ -231,10 +250,12 @@ table 'YoY Metrics'
 		dataCategory: ImageUrl
 		lineageTag: cd30f583-a376-5e37-99cd-99f2a3e8cb9b
 
+	/// Leavers in the window, for page 05's division table, with zero shown rather than blank. Blank for a division that has no rank.
 	measure 'Division Leavers' = IF(NOT ISBLANK([Division Rank]), [YoY Leavers] + 0)
 		formatString: #,0
 		lineageTag: 783aace9-9839-5967-98cc-9c04c2a6db43
 
+	/// Leavers in the same months of the comparison year, for the division table (its 'was' column). Blank for a division that has no rank.
 	measure 'Division Leavers Comparison' = IF(NOT ISBLANK([Division Rank]), [YoY Leavers Comparison] + 0)
 		formatString: #,0
 		lineageTag: e2c1b471-dbcf-5d28-baf4-01a857811b43
@@ -244,6 +265,7 @@ table 'YoY Metrics'
 		formatString: 0
 		lineageTag: b8821afb-c8eb-5005-9752-7833af687cbb
 
+	/// Number of divisions with more leavers than in the same months of the comparison year, among those with a leaver in either period. Ignores filters on division. Blank when there is no comparison.
 	measure 'Divisions Up' = IF([YoY Comparison Available], COUNTROWS(FILTER(FILTER(ALL('Employee'[Division]), NOT ISBLANK([YoY Leavers]) || NOT ISBLANK([YoY Leavers Comparison])), [YoY Leaver Change] > 0)))
 		formatString: 0
 		lineageTag: 0c0c4156-0814-59a9-8b8b-9e251e42962e
@@ -277,6 +299,7 @@ table 'YoY Metrics'
 		formatString: 0
 		lineageTag: 7a8ebd31-1ac4-5602-9021-b8ec1d35c07b
 
+	/// Font colour for the change in leavers in the division table: red when leavers rose, green otherwise.
 	measure 'Division Change Colour' = IF([YoY Leaver Change] > 0, "#B3261E", "#1E7A4C")
 		lineageTag: 54c433db-3a70-5ca8-bfb9-086bdbb67559
 
@@ -296,17 +319,21 @@ table 'YoY Metrics'
 		dataCategory: ImageUrl
 		lineageTag: 9bfd5f5d-f249-54b1-be01-6c71ac3f0a3d
 
+	/// The metric picked for page 05's monthly charts: Headcount, Joiners or Leavers. Leavers when nothing single is selected.
 	measure 'YoY Chart Choice' = SELECTEDVALUE('YoY Chart Metric'[Metric], "Leavers")
 		lineageTag: 5d397ba7-bbdf-58f2-a637-87f0cb6011af
 
+	/// This year's value of the chosen chart metric (headcount, joiners or leavers) for the window. Blank when there is no comparison year.
 	measure 'YoY Chart This' = IF([YoY Comparison Available], SWITCH([YoY Chart Choice], "Headcount", [YoY Headcount], "Joiners", [YoY Joiners], [YoY Leavers]))
 		formatString: #,0
 		lineageTag: 854074c4-54a7-5a6a-9920-e2e3dd064de1
 
+	/// The chosen chart metric (headcount, joiners or leavers) for the same months of the comparison year.
 	measure 'YoY Chart Comparison' = SWITCH([YoY Chart Choice], "Headcount", [YoY Headcount Comparison], "Joiners", [YoY Joiners Comparison], [YoY Leavers Comparison])
 		formatString: #,0
 		lineageTag: f49c8e02-2202-5803-a41f-c8cfc462a5b5
 
+	/// This year's value of the chosen chart metric less the comparison year's, with blanks counted as zero. Blank when there is no comparison or no value this year.
 	measure 'YoY Chart Change' = IF([YoY Comparison Available] && NOT ISBLANK([YoY Chart This]), ([YoY Chart This] + 0) - ([YoY Chart Comparison] + 0))
 		formatString: +#,0;-#,0;0
 		lineageTag: 2083acb6-1e2b-59e1-ae34-035a5ed6500f
@@ -340,9 +367,11 @@ table 'YoY Metrics'
 			    )
 		lineageTag: 628a691d-3a9b-5361-b15d-d99aabc001cc
 
+	/// Title of page 05's monthly line chart: the chosen metric, the year on screen and the comparison year.
 	measure 'YoY Title Line Chart' = [YoY Chart Choice] & " by month, " & [YoY Year] & " against " & [YoY Comparison Year]
 		lineageTag: 863e9822-2b8b-5943-afe3-001da2b7eef5
 
+	/// Subtitle of page 05's monthly line chart: in how many months the chosen metric was above the comparison year. Blank when there is no comparison.
 	measure 'YoY Subtitle Line Chart' =
 			VAR Above = COUNTROWS(FILTER(VALUES('Date'[Month No]), [YoY Chart Change] > 0))
 			VAR Months = COUNTROWS(FILTER(VALUES('Date'[Month No]), NOT ISBLANK([YoY Chart Change])))
@@ -350,9 +379,11 @@ table 'YoY Metrics'
 			    IF([YoY Comparison Available], "Above " & [YoY Comparison Year] & " in " & Above & " of " & Months & " months")
 		lineageTag: 28970eb2-1053-51ba-8146-af69a6e66fe8
 
+	/// Title of page 05's monthly change chart, naming the chosen metric.
 	measure 'YoY Title Variance Chart' = "Which months moved " & LOWER([YoY Chart Choice])
 		lineageTag: 7ad5f11c-8f42-506d-8908-5ce394465470
 
+	/// Subtitle of page 05's monthly change chart: the two years compared and the month with the largest change, up or down. Blank when there is no comparison.
 	measure 'YoY Subtitle Variance Chart' =
 			VAR ByMonth = FILTER(ADDCOLUMNS(VALUES('Date'[Month No]), "@V", [YoY Chart Change]), NOT ISBLANK([@V]))
 			VAR Most = TOPN(1, ByMonth, ABS([@V]), DESC, 'Date'[Month No], ASC)
@@ -366,6 +397,7 @@ table 'YoY Metrics'
 			    )
 		lineageTag: fd6ce5b0-a122-52af-bcd3-4622e17629b4
 
+	/// Title of page 05's department table, naming the year on screen and the comparison year.
 	measure 'YoY Title Department Table' = "Turnover by department, " & [YoY Year] & " against " & [YoY Comparison Year]
 		lineageTag: cbdf67a8-5da1-5600-ad2f-7431e5405619
 
@@ -388,6 +420,7 @@ table 'YoY Metrics'
 			    )
 		lineageTag: d3be4207-5966-5ee8-894b-a6e065e9b342
 
+	/// Title of page 05's division table, following its Top or Bottom button: the 8 divisions where leavers rose most, or least.
 	measure 'YoY Title Division Table' =
 			IF(
 			    SELECTEDVALUE('Division Ranking'[Show], "Top") = "Top",
@@ -396,9 +429,11 @@ table 'YoY Metrics'
 			)
 		lineageTag: c12754a4-b5f7-58ea-ad5a-d29c01f4ec09
 
+	/// Subtitle of page 05's division table: the months and the two years whose leavers are compared. Blank when there is no comparison.
 	measure 'YoY Subtitle Division Table' = IF([YoY Comparison Available], "Leavers " & [YoY Span] & " " & [YoY Year] & " less the same months of " & [YoY Comparison Year])
 		lineageTag: 468b3223-76a9-5cf8-9bbe-ea47805f4e6b
 
+	/// Text under page 05's Filters button: lists which of business unit and employee type are filtered, or says no filters are applied.
 	measure 'YoY Filter Summary' =
 			VAR Names =
 			    FILTER(

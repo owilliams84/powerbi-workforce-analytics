@@ -18,6 +18,9 @@ import time
 import uuid
 from pathlib import Path
 
+import milestone_dictionary
+from dictionary_config import DICTIONARY
+
 import glance_model
 import yoy_model
 
@@ -539,6 +542,10 @@ def main() -> None:
     "logicalId": "{tag('platform', 'model')}"
   }}
 }}""")
+
+    # The Metric definitions page: descriptions for every measure, three calculated tables
+    # over the model's own metadata, and the page's measure table. Last, so it sees it all.
+    milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
 
     n_cols = sum(len(s["columns"]) for s in TABLES.values())
     print(f"{len(TABLES) + 1} tables, {n_cols} columns, {len(MEASURES)} measures, "
