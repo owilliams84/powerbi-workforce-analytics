@@ -353,6 +353,25 @@ MEASURES = [
      "        FORMAT(First, \"mmm yyyy\") & \" to \" & FORMAT(Last, \"mmm yyyy\")\n"
      "    )", None,
      "A label for the period on screen: '2021', or 'Aug 2018 to Aug 2023'."),
+
+    # ---- report helpers: hidden, for the About page (etl/report_help.py)
+    ("About Data Coverage",
+     "VAR First = CALCULATE(MIN(MIN('Movement'[Date]), MIN('Headcount'[Date])), REMOVEFILTERS())\n"
+     "VAR Last = CALCULATE(MAX(MAX('Movement'[Date]), MAX('Headcount'[Date])), REMOVEFILTERS())\n"
+     "VAR People = CALCULATE(COUNTROWS('Employee'), REMOVEFILTERS())\n"
+     "VAR LastSnapshot = CALCULATE(MAX('Headcount'[Date]), REMOVEFILTERS())\n"
+     "RETURN\n"
+     "    IF(\n"
+     "        ISBLANK(Last),\n"
+     "        \"No data loaded yet.\",\n"
+     "        \"Records from \" & FORMAT(First, \"d mmm yyyy\") & \" to \" & FORMAT(Last, \"d mmm yyyy\")\n"
+     "            & \" · \" & FORMAT(People, \"#,0\") & \" employees · last month-end snapshot \"\n"
+     "            & FORMAT(LastSnapshot, \"mmm yyyy\")\n"
+     "    )", None,
+     "Report helper: one line for the About page saying what the data covers - the first and\n"
+     "last dated record, the number of employees and the last month-end headcount snapshot -\n"
+     "worked out from the data so it never goes stale.",
+     {"folder": "Report visuals", "hidden": True}),
 ]
 
 
@@ -430,7 +449,8 @@ def write_metrics() -> None:
                  "a table needs one. Every number on the report comes from here.", 0)
     lines.append("table Metrics")
     lines.append(f"\tlineageTag: {tag('table', 'Metrics')}")
-    for name, dax, fmt, d in MEASURES:
+    for name, dax, fmt, d, *extra in MEASURES:
+        opts = extra[0] if extra else {}
         lines.append("")
         lines += doc(d, 1)
         body = dax.split("\n")
@@ -442,6 +462,10 @@ def write_metrics() -> None:
                 lines.append(("\t\t\t" + b) if b.strip() else "\t\t\t")
         if fmt:
             lines.append(f"\t\tformatString: {fmt}")
+        if opts.get("hidden"):
+            lines.append("\t\tisHidden")
+        if opts.get("folder"):
+            lines.append(f"\t\tdisplayFolder: {opts['folder']}")
         lines.append(f"\t\tlineageTag: {tag('measure', name)}")
     lines.append("")
     lines.append("\tcolumn Column")

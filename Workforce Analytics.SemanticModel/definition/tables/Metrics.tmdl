@@ -217,6 +217,26 @@ table Metrics
 			    )
 		lineageTag: 2b8e0805-2eb3-5c15-b55f-e3bb96dd5712
 
+	/// Report helper: one line for the About page saying what the data covers - the first and
+	/// last dated record, the number of employees and the last month-end headcount snapshot -
+	/// worked out from the data so it never goes stale.
+	measure 'About Data Coverage' =
+			VAR First = CALCULATE(MIN(MIN('Movement'[Date]), MIN('Headcount'[Date])), REMOVEFILTERS())
+			VAR Last = CALCULATE(MAX(MAX('Movement'[Date]), MAX('Headcount'[Date])), REMOVEFILTERS())
+			VAR People = CALCULATE(COUNTROWS('Employee'), REMOVEFILTERS())
+			VAR LastSnapshot = CALCULATE(MAX('Headcount'[Date]), REMOVEFILTERS())
+			RETURN
+			    IF(
+			        ISBLANK(Last),
+			        "No data loaded yet.",
+			        "Records from " & FORMAT(First, "d mmm yyyy") & " to " & FORMAT(Last, "d mmm yyyy")
+			            & " · " & FORMAT(People, "#,0") & " employees · last month-end snapshot "
+			            & FORMAT(LastSnapshot, "mmm yyyy")
+			    )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 6ae15d06-fabc-54c9-a354-2a4a3f0ffb2f
+
 	column Column
 		dataType: string
 		isHidden

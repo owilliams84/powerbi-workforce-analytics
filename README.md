@@ -19,6 +19,15 @@ pull request.
 - **$735,145 of training cost - 44% of the total - is recorded against people who were not
   employed on the training date.**
 
+## About and How to use
+
+Two pages sit in front of the landing page. *About* says what the report answers, with a card and
+a button for each page, what the data is and how it was built. Its coverage line is a hidden
+measure, `[About Data Coverage]`, so it stays right after a refresh. *How to use* covers getting
+around, filtering, each page's interactions and what the colours mean, and sends you to
+Definitions for the measures. `etl/report_help.py` lays both out from text kept in
+`etl/build_report.py`.
+
 ## Landing page: at a glance
 
 ![At a glance](screenshots/at-a-glance.png)
@@ -147,7 +156,7 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 128 measures, all with a written description (63 had none before this page). The
+- 129 measures, all with a written description (63 had none before this page). The
   build fails on a measure without one.
 - 279 calls from one measure to another, found in DAX by searching each formula for the other
   names. The same parse written independently in Python finds the same 279.

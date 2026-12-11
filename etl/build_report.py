@@ -28,6 +28,7 @@ from dictionary_config import DICTIONARY
 import milestone_icons
 import milestone_pbir
 import glance_page
+import report_help as rh
 import yoy_page
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -857,6 +858,164 @@ def page_definitions() -> tuple[dict, list[dict]]:
     return milestone_dictionary.build_page(DICTIONARY)
 
 
+# --------------------------------------------------------------------------------------------
+# About and How to use (etl/report_help.py)
+# --------------------------------------------------------------------------------------------
+# What each page's interactions are, written here beside the pages that create them: when an
+# interaction changes, change its line in the same edit.
+
+HELP_PAGES = ("pgAbout", "pgGuide")
+
+# (question, audience, how to use it) for every visible page except Definitions.
+PAGE_HELP = {
+    "pgGlance": (
+        "How does one year look against the year before?",
+        "A people team, as the page it opens first",
+        ["Pick a year with the buttons. Department, Business unit and Job role narrow every tile, "
+         "chart and title.",
+         "Tiles compare with the same months of the year before; 2019 has none.",
+         "The rail on the left opens the five analysis pages."]),
+    "pgOverview": (
+        "How has the workforce changed from 2018 to 2023?",
+        "A people team wanting the five-year picture",
+        ["Year dropdown, top right: all years until you pick one. Figures for names the period.",
+         "Click a year or department row to filter the other visuals."]),
+    "pgAttrition": (
+        "Who leaves, and how long had they stayed?",
+        "Whoever owns hiring, onboarding and retention",
+        ["Year dropdown filters the page.",
+         "Hover a tenure band for median years at exit, or a department for its leavers and "
+         "average headcount."]),
+    "pgEngagement": (
+        "How engaged are people, and where does training go?",
+        "Owners of the survey and of training spend",
+        ["Year dropdown filters the page. Surveys and training run Aug 2022 to Aug 2023 only.",
+         "Headline figures count records dated in employment; the rest sit beside them."]),
+    "pgQuality": (
+        "What does the source get wrong, and what was done?",
+        "Reviewers checking the data decisions",
+        ["No slicers: the page always shows the whole file.",
+         "Click a cell in the status matrix to filter the cards above it."]),
+    "pgYearOnYear": (
+        "How does a year compare with the same months before?",
+        "A people team comparing one year with another",
+        ["Pick a year, then Prior year or Two years back. Only whole months both years have are "
+         "compared.",
+         "Filters opens Business unit and Employee type; close it with Done or a click on the "
+         "dimmed page.",
+         "Headcount, Joiners, Leavers switch the monthly charts; Top, Bottom flips the division "
+         "table."]),
+}
+
+# Data visuals whose title is a measure, so rh.chart_titles cannot read it: name -> label.
+DYNAMIC_TITLES = {
+    "vDeptGlance2": "Headcount by department", "vGenderGlance": "Headcount by gender",
+    "vUnitGlance2": "Headcount by business unit", "vLineGlance": "Month-end headcount against the year before",
+    "vTypeGlance": "Headcount by employee type", "vRolesGlance": "Top five job roles",
+    "vTurnGlance": "Turnover by department", "vPerfGlance": "Headcount by performance rating",
+    "vLineYoy": "Headcount, joiners or leavers by month", "vVarYoy": "Change on the comparison, by month",
+    "vDeptYoy": "Turnover by department, both years", "vDivYoy": "Top or bottom 8 divisions by change in leavers",
+}
+
+HELP_THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=INK, on_primary=CARD,
+                      soft=PAPER, good=GOOD, neutral=MUTED, bad=BAD)
+
+HELP_INFO = rh.ReportInfo(
+    purpose="Headcount, joiners and leavers, turnover, engagement and training over five years of "
+            "HR records, with the source's faults shown.",
+    audience="A people team, and anyone reviewing the model and how it was built.",
+    data_notes=[
+        "Employee/HR Dataset (All in One) on Kaggle, CC0 1.0. The data is synthetic: the four leaver "
+        "reasons arrive in near-equal numbers.",
+        "3,000 people, August 2018 to August 2023. 2018 holds five months and 2023 seven; the last "
+        "event is 6 August 2023.",
+        "Employed or left comes from start and exit dates, not the HR system's status, which "
+        "contradicts them for 1,146 people.",
+        "Headcount is read at month-ends, never summed. Turnover is leavers over average headcount, "
+        "annualised over the months present.",
+        "Surveys and training run Aug 2022 to Aug 2023. Headline figures use records dated in "
+        "employment; the rest sit beside them.",
+        "Costs are in dollars. Names, emails and dates of birth are dropped; the recruitment file "
+        "is not this company's and is left out.",
+    ],
+    built_from="Everything is text generated by Python in etl/: the star schema, the TMDL model and "
+               "these PBIR pages. Scripts recompute the figures in pandas and compare them with the "
+               "live model.",
+    links=[("Read the case study", "https://www.milestonebi.com/workforce-analytics/"),
+           ("Read the source", "https://github.com/owilliams84/powerbi-workforce-analytics")],
+    coverage_measure="About Data Coverage",
+    getting_around=[
+        "Use the page tabs, the Open page buttons on About, or the rail on At a glance.",
+        "Buttons need Ctrl+click in Power BI Desktop and a plain click in the Service.",
+        "Definitions lists every measure: its description, formula and what depends on it.",
+        "Hover a bar, point or cell for its values.",
+    ],
+    filtering=[
+        "Slicers are not synced: a page's year applies to that page only.",
+        "At a glance and Year on year open on 2023 and always have one year picked.",
+        "Overview, Attrition and Engagement show all years until you pick one.",
+        "Data quality has no slicers.",
+        "Click a bar or row to filter the rest of the page; click it again to clear.",
+    ],
+    colour_notes=[
+        "Navy and gold tell two series apart, such as joiners (navy) and leavers (gold).",
+        "On At a glance and Year on year, green is better and red worse, so rising turnover is red.",
+        "A dashed slate line is the comparison year.",
+        "On Engagement, grey is all responses and gold is cost booked to people not employed then.",
+    ],
+)
+
+
+def help_masthead(slug: str, title: str, ref: str, period_measure: str | None = None,
+                  period_width: int = 420) -> list[dict]:
+    """The report's own masthead for report_help's pages: no standfirst, the title raised a
+    little (as on At a glance) and the coverage line under it."""
+    v = [n for n in masthead(slug, title, "", ref) if n["name"] != f"vStand{slug}"]
+    for n in v:
+        if n["name"] == f"vTitle{slug}":
+            n["position"]["y"] = 64
+    if period_measure:
+        v.append(milestone_pbir.dynamic_text(f"vPeriod{slug}", 18, 103, period_width, 24, 92,
+                                             milestone_pbir.Fields("Metrics").expr(period_measure),
+                                             size=10.0, color=MUTED))
+    return v
+
+
+def visual_titles(visuals: list[dict]) -> list[str]:
+    """rh.chart_titles, widened: it skips clustered charts and titles that are measures."""
+    rows = []
+    for v in visuals:
+        vt = v["visual"]["visualType"]
+        if not (vt.endswith("Chart") or vt in ("pivotTable", "tableEx")):
+            continue
+        t = v["visual"].get("visualContainerObjects", {}).get("title", [{}])[0].get("properties", {}).get("text", {})
+        text = t.get("expr", {}).get("Literal", {}).get("Value")
+        label = DYNAMIC_TITLES.get(v["name"]) or (text.strip("'") if text else None)
+        if label:
+            rows.append((v["position"]["y"] // 40, v["position"]["x"], label))
+    return [r[2] for r in sorted(rows)]
+
+
+def help_pages(built: list[tuple[dict, list[dict]]]) -> list[tuple[dict, list[dict]]]:
+    pages = []
+    for pg, visuals in built:
+        if pg["name"] not in PAGE_HELP:
+            continue
+        question, audience, how_to = PAGE_HELP[pg["name"]]
+        ref = next(n for n in visuals if n["name"].startswith("vRef"))
+        ref = ref["visual"]["objects"]["general"][0]["properties"]["paragraphs"][0]["textRuns"][0]["value"][:2]
+        pages.append(rh.PageInfo(name=pg["name"], title=pg["displayName"], ref=ref, question=question,
+                                 audience=audience, visuals=visual_titles(visuals), how_to=how_to))
+    definitions = next(pg["name"] for pg, _ in built if pg["name"] == "pgDefinitions")
+    tables = ROOT / f"{NAME}.SemanticModel" / "definition" / "tables"
+    measures = rh.measure_docs([tables / f"{t}.tmdl" for t in ("Metrics", "Glance Metrics", "YoY Metrics")])
+    about = rh.about_page(milestone_pbir, HELP_THEME, help_masthead, HELP_PAGES[0], HELP_PAGES[1], HELP_INFO,
+                          pages, definitions_page=definitions)
+    guide = rh.guide_page(milestone_pbir, HELP_THEME, help_masthead, HELP_PAGES[1], HELP_INFO, pages, measures,
+                          definitions_page=definitions)
+    return [about, guide]
+
+
 def main() -> None:
     if PAGES.exists():
         rmtree_retry(PAGES)
@@ -878,13 +1037,14 @@ def main() -> None:
         bookmarks.extend(marks)
         return pg, visuals
 
-    # The landing page goes first; pages 01-05 keep their numbers.
+    # The landing page goes first; pages 01-05 keep their numbers. About and How to use go in
+    # front of it, built last because they read the other pages' visuals.
     builders = [page_glance, page_overview, page_attrition, page_engagement, page_quality, page_year_on_year, page_definitions]
+    built = [build() for build in builders]
     order: list[str] = []
     total_visuals = 0
 
-    for build in builders:
-        pg, visuals = build()
+    for pg, visuals in help_pages(built) + built:
         page_dir = PAGES / pg["name"]
         write_json(page_dir / "page.json", pg)
         names = set()
