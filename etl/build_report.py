@@ -480,13 +480,15 @@ GROUP_COLOURS = {"Voluntary": ACCENT, "Involuntary": INK_FILL, "Retirement": LIG
 STATUS_COLOURS = {"Employed": INK_FILL, "Left": ACCENT}
 
 SL_Y, SL_H = 74, 84
-SL1_X, SL2_X, SL_W = 1076, 1246, 170
+# The period card is the wider of the pair: 'Aug 2018 to Aug 2023' needs about 160px of text
+# and the card's own padding takes 70 more.
+SL1_X, SL1_W, SL2_X, SL2_W = 1064, 112, 1176, 240
 
 
 def year_controls(slug: str) -> list[dict]:
     return [
-        slicer(f"vYear{slug}", SL1_X, SL_Y, SL_W, SL_H, 400, "Date", "Year", "YEAR"),
-        kpi_card(f"vPeriod{slug}", SL2_X, SL_Y, SL_W, SL_H, 410,
+        slicer(f"vYear{slug}", SL1_X, SL_Y, SL1_W, SL_H, 400, "Date", "Year", "YEAR"),
+        kpi_card(f"vPeriod{slug}", SL2_X, SL_Y, SL2_W, SL_H, 410,
                  [m("Report Period", "Figures for")], value_size=11.0),
     ]
 
