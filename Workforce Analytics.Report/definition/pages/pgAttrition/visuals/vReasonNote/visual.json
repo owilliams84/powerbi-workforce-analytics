@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "Four reasons, in equal measure",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -158,7 +158,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -169,7 +169,7 @@
                     "value": "The source's four termination types arrive in almost exactly equal numbers - 388, 388, 380 and 377 - and a quarter of all exits are retirements, from a workforce whose median service at exit is about a year.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -180,7 +180,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -191,7 +191,7 @@
                     "value": "That is the signature of generated data. The split is shown because it is in the file; nothing on this page is built on it.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -202,7 +202,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -213,7 +213,7 @@
                     "value": "Tenure and timing are the parts of this dataset that behave like a real workforce, and they are what the page leads with.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

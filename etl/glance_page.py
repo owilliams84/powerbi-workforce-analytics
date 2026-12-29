@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from glance_icons import svg_file
 from milestone_pbir import (
-    BODY, CARD, GOLD, INK, LIGHT, NAVY, SLATE, Fields, axis, button_slicer, categorical_filter,
+    BODY, CARD, ACCENT, INK, LIGHT, INK_FILL, SLATE, Fields, axis, button_slicer, categorical_filter,
     colour, column, dropdown, dynamic_chrome, dynamic_text, lit, mark, masthead, no_chrome, obj, page,
     pivot_objects, sort_by, svg_image, textbox, visual,
 )
@@ -38,11 +38,12 @@ RAIL = [("nav-glance", "At a glance", PAGE_NAME), ("nav-overview", "Overview", "
         ("nav-quality", "Data quality", "pgQuality"), ("nav-yoy", "Year on year", "pgYearOnYear")]
 
 
-# The current page's row: a navy tile with a gold edge. One image, because a 3px textbox cannot be
+# The current page's row: a lighter grey tile with an orange edge. One image, because a 3px textbox cannot be
 # drawn - its padding makes it 20px wide.
+RAIL_LIT = "#3A3A3C"   # the rail is black, so the lit and hovered rows need their own grey
 ACTIVE_NAME = "GlanceNavActive.svg"
 ACTIVE_SVG = (f"<svg viewBox='0 0 {RAIL_W - 20} 44' xmlns='http://www.w3.org/2000/svg'>"
-              f"<rect width='{RAIL_W - 20}' height='44' rx='4' fill='{NAVY}'/><rect width='3' height='44' fill='{GOLD}'/></svg>\n")
+              f"<rect width='{RAIL_W - 20}' height='44' rx='4' fill='{RAIL_LIT}'/><rect width='3' height='44' fill='{ACCENT}'/></svg>\n")
 
 
 def resource_name(icon: str) -> str:
@@ -51,7 +52,7 @@ def resource_name(icon: str) -> str:
 
 def resources() -> dict[str, str]:
     """Registered image name -> SVG text, for build_report.py to write and list in report.json."""
-    return {ACTIVE_NAME: ACTIVE_SVG, **{resource_name(icon): svg_file(icon, "#FFFFFF", GOLD) for icon, _, _ in RAIL}}
+    return {ACTIVE_NAME: ACTIVE_SVG, **{resource_name(icon): svg_file(icon, "#FFFFFF", ACCENT) for icon, _, _ in RAIL}}
 
 
 def nav_button(name: str, x: int, y: int, w: int, h: int, z: int, label: str, target: str, current: bool) -> dict:
@@ -63,8 +64,8 @@ def nav_button(name: str, x: int, y: int, w: int, h: int, z: int, label: str, ta
     node = visual(name, "actionButton", x, y, w, h, z, container=container)
     node["visual"]["objects"] = {
         "shape": [{"properties": {"tileShape": lit("rectangleRoundedByPixel"), "rectangleRoundedCurve": lit(4)}}],
-        "fill": dual({"show": lit(True), "fillColor": colour(NAVY), "transparency": lit(100.0)})
-        + [{"properties": {"show": lit(True), "fillColor": colour(NAVY), "transparency": lit(40.0)},
+        "fill": dual({"show": lit(True), "fillColor": colour(INK_FILL), "transparency": lit(100.0)})
+        + [{"properties": {"show": lit(True), "fillColor": colour(RAIL_LIT), "transparency": lit(40.0)},
             "selector": {"id": "hover"}}],
         "outline": dual({"show": lit(False)}),
         "icon": dual({"show": lit(False)}),
@@ -185,10 +186,10 @@ def build() -> tuple[dict, list[dict], list[dict]]:
     department = column("Employee", "Department")
     month = column("Date", "Month Short", "Month")
 
-    v.append(bars("vDeptGlance2", "columnChart", (COLS[0], ROWS[0]), 600, department, B.m("Headcount", "Headcount"), NAVY,
+    v.append(bars("vDeptGlance2", "columnChart", (COLS[0], ROWS[0]), 600, department, B.m("Headcount", "Headcount"), INK_FILL,
                   "Glance Title Department", "People employed at the year's last month-end, by department"))
     v.append(donut("vGenderGlance", (COLS[1], ROWS[0]), 610, "Gender", "Glance Title Gender", "Headcount by gender",
-                   {"Female": NAVY, "Male": GOLD}))
+                   {"Female": INK_FILL, "Male": ACCENT}))
     v.append(bars("vUnitGlance2", "columnChart", (COLS[2], ROWS[0]), 620, column("Employee", "Business Unit"),
                   B.m("Headcount", "Headcount"), SLATE, "Glance Title Unit", "Headcount by business unit", label_size=8.0))
 
@@ -203,7 +204,7 @@ def build() -> tuple[dict, list[dict], list[dict]]:
             "categoryAxis": axis(), "valueAxis": axis(gridlines=True),
             "legend": obj(show=lit(False)),
             "labels": obj(show=lit(False)),
-            "dataPoint": [{"properties": {"fill": colour(NAVY)}, "selector": {"metadata": Y.ref("YoY Headcount")}},
+            "dataPoint": [{"properties": {"fill": colour(INK_FILL)}, "selector": {"metadata": Y.ref("YoY Headcount")}},
                           {"properties": {"fill": colour(SLATE)}, "selector": {"metadata": Y.ref("YoY Headcount Comparison")}}],
             "lineStyles": [
                 {"properties": {"strokeWidth": lit(2), "showMarker": lit(False), "lineStyle": lit("solid")}},
@@ -214,9 +215,9 @@ def build() -> tuple[dict, list[dict], list[dict]]:
         container=dynamic_chrome(G.expr("Glance Title Line"), G.expr("Glance Subtitle Line")),
     ))
     v.append(donut("vTypeGlance", (COLS[1], ROWS[1]), 640, "Employee Type", "Glance Title Type", "Headcount by employee type",
-                   {"Full-Time": NAVY, "Contract": GOLD, "Part-Time": LIGHT}))
+                   {"Full-Time": INK_FILL, "Contract": ACCENT, "Part-Time": LIGHT}))
     v.append(bars("vRolesGlance", "barChart", (COLS[2], ROWS[1]), 650, column("Employee", "Title", "Job role"),
-                  B.m("Headcount", "Headcount"), NAVY, "Glance Title Roles", "Top five job roles by headcount", label_room=50,
+                  B.m("Headcount", "Headcount"), INK_FILL, "Glance Title Roles", "Top five job roles by headcount", label_room=50,
                   filters=[top_n("fRolesGlance", "Employee", "Title", "Metrics", "Headcount", 5)]))
 
     (x, w) = COLS[0]
@@ -235,11 +236,11 @@ def build() -> tuple[dict, list[dict], list[dict]]:
         container=dynamic_chrome(lit("Most recent hires"), G.expr("Glance Title Hires")),
         filters=[top_n("fHiresGlance", "Employee", "Employee", "Glance Metrics", "Glance Hire Order", 5)],
     ))
-    v.append(bars("vTurnGlance", "barChart", (COLS[1], ROWS[2]), 670, department, Y.m("YoY Turnover", "Turnover"), GOLD,
+    v.append(bars("vTurnGlance", "barChart", (COLS[1], ROWS[2]), 670, department, Y.m("YoY Turnover", "Turnover"), ACCENT,
                   "Glance Title Turnover", G.expr("Glance Subtitle Turnover"), label_room=45))
     v.append(donut("vPerfGlance", (COLS[2], ROWS[2]), 680, "Performance", "Glance Title Performance",
                    "Headcount by performance rating",
-                   {"Fully Meets": NAVY, "Exceeds": GOLD, "Needs Improvement": SLATE, "PIP": LIGHT}))
+                   {"Fully Meets": INK_FILL, "Exceeds": ACCENT, "Needs Improvement": SLATE, "PIP": LIGHT}))
 
     return page(PAGE_NAME, "At a glance"), v, []
 

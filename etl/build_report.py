@@ -43,17 +43,18 @@ CANVAS_W, CANVAS_H = 1440, 900
 # --------------------------------------------------------------------------------------------
 # Palette: milestonebi.com's own tokens.
 # --------------------------------------------------------------------------------------------
-PAPER = "#F4F6FA"
+PAPER = "#F5F5F7"
 CARD = "#FFFFFF"
-RULE = "#E3E7EF"
-INK = "#0A0917"
-BODY = "#4A5768"
-MUTED = "#667284"
-GOLD = "#C9A227"
-GOLD_TEXT = "#8A6D14"
-NAVY = "#111F38"
-SLATE = "#7C8598"
-LIGHT = "#BCC1D2"
+RULE = "#E5E5EA"
+INK = "#000000"
+BODY = "#3A3A3C"
+MUTED = "#636366"
+ACCENT = "#FF6A00"
+ACCENT_TEXT = "#C2410C"
+INK_FILL = "#000000"
+SLATE = "#8E8E93"
+LIGHT = "#C7C7CC"
+WORDMARK = "#999AA1"   # the "BI" in the wordmark; the logo's dot is the only gold left
 GOOD = "#1E7A4C"
 BAD = "#B3261E"
 
@@ -335,7 +336,7 @@ def kpi_card(name: str, x: int, y: int, w: int, h: int, z: int, measures: list[d
                 "horizontalAlignment": lit("Left"),
             }, "selector": {"id": "default"}}],
             "accentBar": [{"properties": {
-                "show": lit(True), "color": colour(GOLD), "width": lit(3),
+                "show": lit(True), "color": colour(ACCENT), "width": lit(3),
             }, "selector": {"id": "default"}}],
         },
         filters=filters,
@@ -442,13 +443,13 @@ def masthead(slug: str, title: str, standfirst: str, ref: str) -> list[dict]:
         textbox(f"vBand{slug}", 0, 0, CANVAS_W, 60, 50, [
             [{"text": "", "size": 6, "color": INK}],
         ], background=INK),
-        image(f"vMark{slug}", 24, 12, 44, 38, 60, MARK_NAME),
-        textbox(f"vWordmark{slug}", 76, 15, 260, 32, 70, [
+        image(f"vMark{slug}", 24, 15, 60, 30, 60, MARK_NAME),
+        textbox(f"vWordmark{slug}", 84, 15, 260, 32, 70, [
             [{"text": "Milestone ", "size": 15, "color": CARD, "bold": True},
-             {"text": "BI", "size": 15, "color": GOLD, "bold": True}],
+             {"text": "BI", "size": 15, "color": WORDMARK, "bold": True}],
         ]),
         textbox(f"vRef{slug}", 1016, 22, 400, 22, 80, [
-            [{"text": ref, "size": 8, "color": GOLD, "bold": True, "family": "Consolas",
+            [{"text": ref, "size": 8, "color": ACCENT, "bold": True, "family": "Consolas",
               "spacing": "2px", "align": "right"}],
         ]),
         textbox(f"vTitle{slug}", 24, 74, 1000, 40, 90, [
@@ -475,8 +476,8 @@ def page(name: str, display: str) -> dict:
     }
 
 
-GROUP_COLOURS = {"Voluntary": GOLD, "Involuntary": NAVY, "Retirement": LIGHT}
-STATUS_COLOURS = {"Employed": NAVY, "Left": GOLD}
+GROUP_COLOURS = {"Voluntary": ACCENT, "Involuntary": INK_FILL, "Retirement": LIGHT}
+STATUS_COLOURS = {"Employed": INK_FILL, "Left": ACCENT}
 
 SL_Y, SL_H = 74, 84
 SL1_X, SL2_X, SL_W = 1076, 1246, 170
@@ -522,7 +523,7 @@ def page_overview() -> tuple[dict, list[dict]]:
         "Builds for four years, peaks at the end of 2022, and falls through 2023 as leavers "
         "outrun joiners",
         sort=sort_by(column("Date", "Month Start"), "Ascending"),
-        colours=series_colour({"Metrics.Headcount": NAVY}),
+        colours=series_colour({"Metrics.Headcount": INK_FILL}),
     ))
 
     v.append(table_visual(
@@ -546,7 +547,7 @@ def page_overview() -> tuple[dict, list[dict]]:
         "Joiners and leavers by year",
         "Leavers rise every year; in 2023 they overtake joiners",
         sort=sort_by(column("Date", "Year"), "Ascending"),
-        colours=series_colour({"Metrics.Joiners": NAVY, "Metrics.Leavers": GOLD}),
+        colours=series_colour({"Metrics.Joiners": INK_FILL, "Metrics.Leavers": ACCENT}),
         show_legend=True,
     ))
 
@@ -595,7 +596,7 @@ def page_attrition() -> tuple[dict, list[dict]]:
         "Rolling twelve-month turnover",
         "Leavers in the twelve months to each month-end, over the average headcount across them",
         sort=sort_by(column("Date", "Month Start"), "Ascending"),
-        colours=series_colour({"Metrics.Turnover 12M %": GOLD}),
+        colours=series_colour({"Metrics.Turnover 12M %": ACCENT}),
     ))
 
     v.append(chart(
@@ -605,7 +606,7 @@ def page_attrition() -> tuple[dict, list[dict]]:
         "Under a year is the largest band by a distance",
         tooltips=[m("Median Tenure at Exit", "Median years")],
         sort=sort_by(column("Employee", "Tenure Band"), "Ascending"),
-        colours=series_colour({"Metrics.Leavers": NAVY}), labels=data_labels(),
+        colours=series_colour({"Metrics.Leavers": INK_FILL}), labels=data_labels(),
     ))
 
     v.append(chart(
@@ -624,7 +625,7 @@ def page_attrition() -> tuple[dict, list[dict]]:
         "Annualised turnover by department",
         tooltips=[m("Leavers"), m("Average Headcount", "Avg headcount")],
         sort=sort_by(m("Annualised Turnover %")),
-        colours=series_colour({"Metrics.Annualised Turnover %": NAVY}), labels=data_labels(),
+        colours=series_colour({"Metrics.Annualised Turnover %": INK_FILL}), labels=data_labels(),
     ))
 
     v.append(note(
@@ -670,7 +671,7 @@ def page_engagement() -> tuple[dict, list[dict]]:
         "Engagement by department",
         "The two means barely differ - the problem is that the rows exist at all",
         sort=sort_by(m("Engagement Score")),
-        colours=series_colour({"Metrics.Engagement Score": NAVY,
+        colours=series_colour({"Metrics.Engagement Score": INK_FILL,
                                "Metrics.Engagement Score (all responses)": LIGHT}),
         show_legend=True,
     ))
@@ -698,8 +699,8 @@ def page_engagement() -> tuple[dict, list[dict]]:
          m("Training Cost Outside Employment", "Not employed at the time")],
         "Training cost by programme, and who it was spent on",
         sort=sort_by(m("Training Cost")),
-        colours=series_colour({"Metrics.Training Cost": NAVY,
-                               "Metrics.Training Cost Outside Employment": GOLD}),
+        colours=series_colour({"Metrics.Training Cost": INK_FILL,
+                               "Metrics.Training Cost Outside Employment": ACCENT}),
         show_legend=True,
     ))
 
@@ -805,7 +806,7 @@ def theme() -> dict:
     return {
         # Desktop caches themes by name, and the name must match the filename exactly.
         "name": THEME_NAME,
-        "dataColors": [NAVY, GOLD, SLATE, LIGHT, GOOD, BAD, GOLD_TEXT, MUTED],
+        "dataColors": [INK_FILL, ACCENT, SLATE, LIGHT, GOOD, BAD, ACCENT_TEXT, MUTED],
         "background": PAPER,
         "foreground": BODY,
         "tableAccent": INK,
@@ -958,10 +959,10 @@ HELP_INFO = rh.ReportInfo(
         "Click a bar or row to filter the rest of the page; click it again to clear.",
     ],
     colour_notes=[
-        "Navy and gold tell two series apart, such as joiners (navy) and leavers (gold).",
+        "Black and orange tell two series apart, such as joiners (black) and leavers (orange).",
         "On At a glance and Year on year, green is better and red worse, so rising turnover is red.",
         "A dashed slate line is the comparison year.",
-        "On Engagement, grey is all responses and gold is cost booked to people not employed then.",
+        "On Engagement, grey is all responses and orange is cost booked to people not employed then.",
     ],
 )
 

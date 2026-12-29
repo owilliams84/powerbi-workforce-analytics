@@ -20,7 +20,7 @@ from pathlib import Path
 
 from glance_icons import markup
 from milestone_pbir import (
-    BAD, GOLD, GOOD, INK, MUTED, NAVY, RULE, measure, measure_table_tmdl, svg_uri, tagger, write_lines,
+    BAD, ACCENT, GOOD, INK, MUTED, INK_FILL, RULE, measure, measure_table_tmdl, svg_uri, tagger, write_lines,
 )
 
 tag = tagger("4b8e1d27-6c3a-4f59-9a02-e7d5c1b8f364", "glance")
@@ -50,8 +50,8 @@ def tile(icon: str, label: str, value: str, note: str, tone: str | None = None, 
     frame = (f'"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'{TILE_W}\' height=\'{TILE_H}\' '
              f'viewBox=\'0 0 {TILE_W} {TILE_H}\' font-family=\'Segoe UI, sans-serif\'>'
              f'<rect x=\'0.5\' y=\'0.5\' width=\'{TILE_W - 1}\' height=\'{TILE_H - 1}\' rx=\'4\' fill=\'#FFFFFF\' stroke=\'{RULE}\'/>'
-             f'<rect width=\'3\' height=\'{TILE_H}\' fill=\'{GOLD}\'/>'
-             f'<g transform=\'translate(16 32) scale(0.8333)\'>{markup(icon, NAVY, GOLD)}</g>"')
+             f'<rect width=\'3\' height=\'{TILE_H}\' fill=\'{ACCENT}\'/>'
+             f'<g transform=\'translate(16 32) scale(0.8333)\'>{markup(icon, INK_FILL, ACCENT)}</g>"')
     parts = [frame, text(70, 25, 10.5, 700, MUTED, label), text(70, 60, 27, 700, INK, value)]
     if tone:
         parts.append(

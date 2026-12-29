@@ -25,7 +25,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from milestone_pbir import (
-    INK, NAVY, RULE, SLATE, card, disconnected_table_tmdl, diverging_bar, empty_card, indent,
+    INK, INK_FILL, RULE, SLATE, card, disconnected_table_tmdl, diverging_bar, empty_card, indent,
     measure, measure_table_tmdl, pct, pp, rank_measure, ring, svg_uri, tagger, tone, write_lines,
 )
 
@@ -285,7 +285,7 @@ RETURN
         return empty_card(label, "Nothing to compare with for this year.")
 
     def ratio_ring() -> str:
-        return (ring(286, 42, 26, "MAX(MIN(Ratio, 1), 0)", NAVY, "Ratio - 1")
+        return (ring(286, 42, 26, "MAX(MIN(Ratio, 1), 0)", INK_FILL, "Ratio - 1")
                 + f' & "<text x=\'286\' y=\'47\' font-size=\'13\' font-weight=\'700\' text-anchor=\'middle\' fill=\'{INK}\'>" & FORMAT(Ratio, "0%") & "</text>"')
 
     out.append(M("YoY Card Headcount", f"""
@@ -343,7 +343,7 @@ VAR NoComparison = {no_comparison("LEAVERS")}
 RETURN
     {svg_uri("IF([YoY Comparison Available], Svg, NoComparison)")}""", None,
         "Leavers against the same months, the year-one share, and joiners per leaver. The ring passes\n"
-        "100% in gold when leavers rose.", category="ImageUrl"))
+        "100% in orange when leavers rose.", category="ImageUrl"))
 
     out.append(M("YoY Card Turnover", f"""
 VAR Y = [YoY Year]
@@ -359,7 +359,7 @@ VAR LowValue = MAXX(LowRow, [@V])
 VAR Scale = DIVIDE(116, MAX(T, TC))
 VAR Bars =
     "<text x='176' y='24' font-size='9' fill='{SLATE}'>" & Y & "</text>"
-        & "<rect x='204' y='16' width='" & FORMAT(T * Scale, "0.0") & "' height='10' fill='{NAVY}'/>"
+        & "<rect x='204' y='16' width='" & FORMAT(T * Scale, "0.0") & "' height='10' fill='{INK_FILL}'/>"
         & "<text x='176' y='44' font-size='9' fill='{SLATE}'>" & CY & "</text>"
         & "<rect x='204' y='36' width='" & FORMAT(TC * Scale, "0.0") & "' height='10' fill='{SLATE}'/>"
 VAR Svg =
