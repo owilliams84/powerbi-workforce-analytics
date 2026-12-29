@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "$735,145 of training nobody can place",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -158,7 +158,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -169,7 +169,7 @@
                     "value": "1,317 of the 3,000 training records are dated outside the person's employment - 288 before they started and 1,029 after they left. They carry 44% of the recorded cost.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -180,7 +180,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -191,7 +191,7 @@
                     "value": "The engagement survey has the same shape: 1,338 responses from people who did not work here on the survey date.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -202,7 +202,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -213,7 +213,7 @@
                     "value": "In a real HR estate this is a join problem - training and survey systems keyed on an ID that was reused, or never closed when someone left. Either way the fix belongs upstream; the report's job is to count it rather than average it in.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

@@ -30,11 +30,11 @@ table 'Glance Metrics'
 			VAR HasComparison = [YoY Comparison Available] && B > 0
 			VAR P = DIVIDE(A - B, B)
 			VAR Svg =
-			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='104' fill='#C9A227'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='24' cy='15' r='6.5'/><path d='M13.0 40c0-13 22-13 22 0'/></g><g stroke='#C9A227'><circle cx='9' cy='20' r='4.5'/><path d='M2.0 38c0-9 14-9 14 0'/><circle cx='39' cy='20' r='4.5'/><path d='M32.0 38c0-9 14-9 14 0'/></g></g></g>"
-			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#667284'>" & "HEADCOUNT, END " & UPPER(FORMAT(DATE(2000, [YoY Last Month], 1), "mmm")) & " " & Y & "</text>"
-			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#0A0917'>" & FORMAT(A, "#,0") & "</text>"
+			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='104' fill='#FF6A00'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='24' cy='15' r='6.5'/><path d='M13.0 40c0-13 22-13 22 0'/></g><g stroke='#FF6A00'><circle cx='9' cy='20' r='4.5'/><path d='M2.0 38c0-9 14-9 14 0'/><circle cx='39' cy='20' r='4.5'/><path d='M32.0 38c0-9 14-9 14 0'/></g></g></g>"
+			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#636366'>" & "HEADCOUNT, END " & UPPER(FORMAT(DATE(2000, [YoY Last Month], 1), "mmm")) & " " & Y & "</text>"
+			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#000000'>" & FORMAT(A, "#,0") & "</text>"
 			& IF(HasComparison, "<path d='" & IF(P >= 0, "M70 87l4.5-8 4.5 8z", "M70 79l4.5 8 4.5-8z") & "' fill='" & IF(P >= 0, "#1E7A4C", "#B3261E") & "'/>", "")
-			& "<text x='" & IF(HasComparison, 84, 70) & "' y='87' font-size='11.5' fill='#667284'>" & IF(HasComparison, FORMAT(ABS(P), "0.0%") & " on " & FORMAT(DATE(2000, [YoY Last Month], 1), "mmm") & " " & (Y - 1) & " (" & FORMAT(B, "#,0") & ")", "no earlier year to compare with") & "</text>"
+			& "<text x='" & IF(HasComparison, 84, 70) & "' y='87' font-size='11.5' fill='#636366'>" & IF(HasComparison, FORMAT(ABS(P), "0.0%") & " on " & FORMAT(DATE(2000, [YoY Last Month], 1), "mmm") & " " & (Y - 1) & " (" & FORMAT(B, "#,0") & ")", "no earlier year to compare with") & "</text>"
 			& "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")
@@ -49,11 +49,11 @@ table 'Glance Metrics'
 			VAR HasComparison = [YoY Comparison Available] && B > 0
 			VAR P = DIVIDE(A - B, B)
 			VAR Svg =
-			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='104' fill='#C9A227'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><circle cx='19' cy='15' r='7'/><path d='M6.0 41c0-15 26-15 26 0'/></g><g stroke='#C9A227'><path d='M38 8v14M31 15h14'/></g></g></g>"
-			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#667284'>" & "NEW HIRES, " & UPPER([YoY Span]) & "</text>"
-			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#0A0917'>" & FORMAT(A, "#,0") & "</text>"
+			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='104' fill='#FF6A00'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><circle cx='19' cy='15' r='7'/><path d='M6.0 41c0-15 26-15 26 0'/></g><g stroke='#FF6A00'><path d='M38 8v14M31 15h14'/></g></g></g>"
+			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#636366'>" & "NEW HIRES, " & UPPER([YoY Span]) & "</text>"
+			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#000000'>" & FORMAT(A, "#,0") & "</text>"
 			& IF(HasComparison, "<path d='" & IF(P >= 0, "M70 87l4.5-8 4.5 8z", "M70 79l4.5 8 4.5-8z") & "' fill='" & IF(P >= 0, "#1E7A4C", "#B3261E") & "'/>", "")
-			& "<text x='" & IF(HasComparison, 84, 70) & "' y='87' font-size='11.5' fill='#667284'>" & IF(HasComparison, FORMAT(ABS(P), "0.0%") & " on " & (Y - 1) & " (" & FORMAT(B, "#,0") & ")", "no earlier year to compare with") & "</text>"
+			& "<text x='" & IF(HasComparison, 84, 70) & "' y='87' font-size='11.5' fill='#636366'>" & IF(HasComparison, FORMAT(ABS(P), "0.0%") & " on " & (Y - 1) & " (" & FORMAT(B, "#,0") & ")", "no earlier year to compare with") & "</text>"
 			& "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")
@@ -68,11 +68,11 @@ table 'Glance Metrics'
 			VAR HasComparison = [YoY Comparison Available] && NOT ISBLANK(B)
 			VAR Moved = (A - B) * 100
 			VAR Svg =
-			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='104' fill='#C9A227'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><path d='M26 6H8v36h18'/><circle cx='20' cy='24' r='1.6'/></g><g stroke='#C9A227'><path d='M22 24h20M35 17l7 7-7 7'/></g></g></g>"
-			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#667284'>" & "TURNOVER, ANNUALISED" & "</text>"
-			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#0A0917'>" & IF(ISBLANK(A), "n/a", FORMAT(A, "0.0%")) & "</text>"
+			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='104' fill='#FF6A00'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><path d='M26 6H8v36h18'/><circle cx='20' cy='24' r='1.6'/></g><g stroke='#FF6A00'><path d='M22 24h20M35 17l7 7-7 7'/></g></g></g>"
+			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#636366'>" & "TURNOVER, ANNUALISED" & "</text>"
+			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#000000'>" & IF(ISBLANK(A), "n/a", FORMAT(A, "0.0%")) & "</text>"
 			& IF(HasComparison, "<path d='" & IF(Moved > 0, "M70 87l4.5-8 4.5 8z", "M70 79l4.5 8 4.5-8z") & "' fill='" & IF(Moved > 0, "#B3261E", "#1E7A4C") & "'/>", "")
-			& "<text x='" & IF(HasComparison, 84, 70) & "' y='87' font-size='11.5' fill='#667284'>" & IF(HasComparison, FORMAT(ABS(Moved), "0.0") & "pp on " & (Y - 1) & " (" & FORMAT(B, "0.0%") & ")", "no earlier year to compare with") & "</text>"
+			& "<text x='" & IF(HasComparison, 84, 70) & "' y='87' font-size='11.5' fill='#636366'>" & IF(HasComparison, FORMAT(ABS(Moved), "0.0") & "pp on " & (Y - 1) & " (" & FORMAT(B, "0.0%") & ")", "no earlier year to compare with") & "</text>"
 			& "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")
@@ -86,10 +86,10 @@ table 'Glance Metrics'
 			VAR A = [Engagement Score]
 			VAR N = [Surveys] + 0
 			VAR Svg =
-			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='104' fill='#C9A227'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><path d='M24 41S6 30 6 18a9.5 9.5 0 0 1 18-4 9.5 9.5 0 0 1 18 4c0 12-18 23-18 23z'/></g><g stroke='#C9A227'><path d='M13 24h6l3-6 5 11 3-5h5'/></g></g></g>"
-			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#667284'>" & "ENGAGEMENT SCORE" & "</text>"
-			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#0A0917'>" & IF(ISBLANK(A), "n/a", FORMAT(A, "0.00") & "<tspan font-size='14' font-weight='600' fill='#667284'> / 5</tspan>") & "</text>"
-			& "<text x='70' y='87' font-size='11.5' font-weight='400' fill='#667284'>" & IF(N = 0, "no survey was run in " & Y, FORMAT(N, "#,0") & " survey responses in " & Y) & "</text>"
+			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='104' fill='#FF6A00'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><path d='M24 41S6 30 6 18a9.5 9.5 0 0 1 18-4 9.5 9.5 0 0 1 18 4c0 12-18 23-18 23z'/></g><g stroke='#FF6A00'><path d='M13 24h6l3-6 5 11 3-5h5'/></g></g></g>"
+			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#636366'>" & "ENGAGEMENT SCORE" & "</text>"
+			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#000000'>" & IF(ISBLANK(A), "n/a", FORMAT(A, "0.00") & "<tspan font-size='14' font-weight='600' fill='#636366'> / 5</tspan>") & "</text>"
+			& "<text x='70' y='87' font-size='11.5' font-weight='400' fill='#636366'>" & IF(N = 0, "no survey was run in " & Y, FORMAT(N, "#,0") & " survey responses in " & Y) & "</text>"
 			& "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")
@@ -100,10 +100,10 @@ table 'Glance Metrics'
 	measure 'Glance Tile Rating' =
 			VAR A = [Glance Rating]
 			VAR Svg =
-			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E3E7EF'/><rect width='3' height='104' fill='#C9A227'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#111F38'><path d='M24 5l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L24 35.1l-11.7 6.2 2.2-13.1L5 18.9 18.1 17z'/></g><g stroke='#C9A227'><path d='M18 25l4.5 4.5 8-9'/></g></g></g>"
-			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#667284'>" & "AVG PERFORMANCE RATING" & "</text>"
-			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#0A0917'>" & IF(ISBLANK(A), "n/a", FORMAT(A, "0.00") & "<tspan font-size='14' font-weight='600' fill='#667284'> / 5</tspan>") & "</text>"
-			& "<text x='70' y='87' font-size='11.5' font-weight='400' fill='#667284'>" & "people employed at end " & FORMAT(DATE(2000, [YoY Last Month], 1), "mmm") & "</text>"
+			"<svg xmlns='http://www.w3.org/2000/svg' width='235' height='104' viewBox='0 0 235 104' font-family='Segoe UI, sans-serif'><rect x='0.5' y='0.5' width='234' height='103' rx='4' fill='#FFFFFF' stroke='#E5E5EA'/><rect width='3' height='104' fill='#FF6A00'/><g transform='translate(16 32) scale(0.8333)'><g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><g stroke='#000000'><path d='M24 5l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L24 35.1l-11.7 6.2 2.2-13.1L5 18.9 18.1 17z'/></g><g stroke='#FF6A00'><path d='M18 25l4.5 4.5 8-9'/></g></g></g>"
+			& "<text x='70' y='25' font-size='10.5' font-weight='700' fill='#636366'>" & "AVG PERFORMANCE RATING" & "</text>"
+			& "<text x='70' y='60' font-size='27' font-weight='700' fill='#000000'>" & IF(ISBLANK(A), "n/a", FORMAT(A, "0.00") & "<tspan font-size='14' font-weight='600' fill='#636366'> / 5</tspan>") & "</text>"
+			& "<text x='70' y='87' font-size='11.5' font-weight='400' fill='#636366'>" & "people employed at end " & FORMAT(DATE(2000, [YoY Last Month], 1), "mmm") & "</text>"
 			& "</svg>"
 			RETURN
 			    "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(Svg, "%", "%25"), "#", "%23")

@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "00  ",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -154,7 +154,7 @@
                     "value": "AT A GLANCE",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   }
@@ -177,7 +177,7 @@
                     "value": "How does one year look against the year before?",
                     "textStyle": {
                       "fontSize": "11.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -200,7 +200,7 @@
                     "value": "For: ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   },
@@ -208,7 +208,7 @@
                     "value": "A people team, as the page it opens first",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284"
+                      "color": "#636366"
                     }
                   }
                 ]

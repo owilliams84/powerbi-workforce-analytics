@@ -8,7 +8,7 @@ milestone-report-design library); this file is layout only. Measures come from t
 from __future__ import annotations
 
 from milestone_pbir import (
-    BODY, MUTED, NAVY, SLATE, Fields, action_button, axis, button_slicer,
+    BODY, MUTED, INK_FILL, SLATE, Fields, action_button, axis, button_slicer,
     categorical_filter, colour, column, dynamic_chrome, dynamic_text, filter_panel, lit, masthead,
     obj, page, pivot_objects, sort_by, svg_image, visual,
 )
@@ -44,7 +44,7 @@ def build() -> tuple[dict, list[dict], list[dict]]:
             "legend": [{"properties": {"show": lit(True), "position": lit("Top"), "showTitle": lit(False),
                                        "fontSize": lit(8.5), "labelColor": colour(MUTED)}}],
             "labels": obj(show=lit(False)),
-            "dataPoint": [{"properties": {"fill": colour(NAVY)}, "selector": {"metadata": F.ref("YoY Chart This")}},
+            "dataPoint": [{"properties": {"fill": colour(INK_FILL)}, "selector": {"metadata": F.ref("YoY Chart This")}},
                           {"properties": {"fill": colour(SLATE)}, "selector": {"metadata": F.ref("YoY Chart Comparison")}}],
             "lineStyles": [
                 {"properties": {"strokeWidth": lit(2), "showMarker": lit(False), "lineStyle": lit("solid")}},
