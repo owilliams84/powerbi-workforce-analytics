@@ -92,6 +92,28 @@ year and against two years back, 2022, 2021, and the two empty states.
 
 ![Other states: 2021 against 2019 with the filter panel open, and 2019 with nothing to compare](screenshots/year-on-year-other-states.png)
 
+## Page 06: turnover in motion
+
+Page 02's turnover, as people. Each year is a block of 100 dots, and as many fall out as people in
+every 100 left: 11 in 2019, 60 at 2023's annualised rate. Pick a department and they fall again.
+
+- **Drawn by [HTML Content Secure](https://html-content.com/)**, a free AppSource visual certified
+  by Microsoft. It runs no scripts and loads nothing from outside. The movement is CSS. Desktop
+  downloads the visual when the report opens, so the first open needs an internet connection.
+- **The finished chart is the default.** The animation only says where things start, so a computer
+  set to reduce motion shows the end state straight away.
+- **The measures only count.** They write which places emptied; the stylesheet works out the paths
+  (`etl/motion_templates.py`). Which dots fall is arbitrary: only the number means anything.
+- **Whole months only**, like page 05, so 2023 reads 60.1% here and 62.8% on page 01, which also
+  counts the leavers of 1 to 6 August.
+- **Small teams say so.** Under 100 people, the headline adds that each leaver moves the rate a lot.
+- **What it gives up.** It does not sort, export or cross-filter, and an exported page may catch the
+  dots before they land. Pages 02 and 05 have the figures in native visuals.
+
+`etl/motion_preview.py` counts every figure in pandas, draws the page without Power BI and writes
+`etl/checks/verify_motion.dax`: 42 checks that the model returns exactly that HTML, for everyone and
+for each department.
+
 ## What the source gets wrong, and what the model does about it
 
 | Problem | Evidence | Decision |
@@ -129,6 +151,7 @@ actually present - 2018 holds five and 2023 seven.
 python etl/build_star_schema.py      # data/ and data/quality_report.json from data/source/
 python etl/build_model.py            # TMDL - partitions read data/ from this repo on GitHub
 python etl/build_report.py           # PBIR
+python etl/motion_preview.py         # page 06: check its HTML, write its DAX checks
 powershell -File etl/check_tmdl.ps1  # parse the TMDL with Desktop's own serializer
 ```
 
@@ -156,10 +179,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 129 measures, all with a written description (63 had none before this page). The
+- 135 measures, all with a written description (63 had none before this page). The
   build fails on a measure without one.
-- 279 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 279.
+- 306 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 306.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 

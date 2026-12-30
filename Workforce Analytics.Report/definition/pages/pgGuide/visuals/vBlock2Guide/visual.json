@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 723,
+    "height": 736,
     "tabOrder": 102
   },
   "visual": {
@@ -549,6 +549,67 @@
                   },
                   {
                     "value": "Headcount, Joiners, Leavers switch the monthly charts; Top, Bottom flips the division table.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "06  Turnover in motion",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Pick a department, top right, and the dots fall again.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Point at a month on the lower left for its joiners and leavers.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
