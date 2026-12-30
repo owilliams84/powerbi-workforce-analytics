@@ -28,6 +28,8 @@ from dictionary_config import DICTIONARY
 import milestone_icons
 import milestone_pbir
 import glance_page
+import milestone_html
+import motion_page
 import report_help as rh
 import yoy_page
 
@@ -908,6 +910,11 @@ PAGE_HELP = {
          "dimmed page.",
          "Headcount, Joiners, Leavers switch the monthly charts; Top, Bottom flips the division "
          "table."]),
+    motion_page.PAGE_NAME: (
+        "What does the turnover rate look like in people?",
+        "Anyone new to the report",
+        ["Pick a department, top right, and the dots fall again.",
+         "Point at a month on the lower left for its joiners and leavers."]),
 }
 
 # Data visuals whose title is a measure, so rh.chart_titles cannot read it: name -> label.
@@ -957,7 +964,7 @@ HELP_INFO = rh.ReportInfo(
         "Slicers are not synced: a page's year applies to that page only.",
         "At a glance and Year on year open on 2023 and always have one year picked.",
         "Overview, Attrition and Engagement show all years until you pick one.",
-        "Data quality has no slicers.",
+        "Turnover in motion filters by department; Data quality has no slicers.",
         "Click a bar or row to filter the rest of the page; click it again to clear.",
     ],
     colour_notes=[
@@ -1008,7 +1015,8 @@ def help_pages(built: list[tuple[dict, list[dict]]]) -> list[tuple[dict, list[di
         ref = next(n for n in visuals if n["name"].startswith("vRef"))
         ref = ref["visual"]["objects"]["general"][0]["properties"]["paragraphs"][0]["textRuns"][0]["value"][:2]
         pages.append(rh.PageInfo(name=pg["name"], title=pg["displayName"], ref=ref, question=question,
-                                 audience=audience, visuals=visual_titles(visuals), how_to=how_to))
+                                 audience=audience, how_to=how_to, visuals=motion_page.VISUALS if pg["name"] == motion_page.PAGE_NAME
+                                 else visual_titles(visuals)))
     definitions = next(pg["name"] for pg, _ in built if pg["name"] == "pgDefinitions")
     tables = ROOT / f"{NAME}.SemanticModel" / "definition" / "tables"
     measures = rh.measure_docs([tables / f"{t}.tmdl" for t in ("Metrics", "Glance Metrics", "YoY Metrics")])
@@ -1040,9 +1048,10 @@ def main() -> None:
         bookmarks.extend(marks)
         return pg, visuals
 
-    # The landing page goes first; pages 01-05 keep their numbers. About and How to use go in
+    # The landing page goes first; pages 01-06 keep their numbers. About and How to use go in
     # front of it, built last because they read the other pages' visuals.
-    builders = [page_glance, page_overview, page_attrition, page_engagement, page_quality, page_year_on_year, page_definitions]
+    builders = [page_glance, page_overview, page_attrition, page_engagement, page_quality, page_year_on_year,
+                lambda: motion_page.build(masthead, slicer), page_definitions]
     built = [build() for build in builders]
     order: list[str] = []
     total_visuals = 0
@@ -1107,6 +1116,8 @@ def main() -> None:
             "section": [{"properties": {"verticalAlignment": lit("Top")}}],
             "outspacePane": [{"properties": {"expanded": lit(False)}}],
         },
+        # The AppSource visual page 06 uses. Desktop and the Service download it when the report opens.
+        "publicCustomVisuals": [milestone_html.HTML_VISUAL],
         "resourcePackages": [
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": THEME_NAME, "path": THEME_NAME, "type": "CustomTheme"},

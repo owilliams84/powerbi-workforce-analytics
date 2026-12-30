@@ -6,7 +6,7 @@
     "y": 140,
     "z": 101,
     "width": 340,
-    "height": 723,
+    "height": 736,
     "tabOrder": 101
   },
   "visual": {
@@ -231,7 +231,7 @@
                     }
                   },
                   {
-                    "value": "Data quality has no slicers.",
+                    "value": "Turnover in motion filters by department; Data quality has no slicers.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"
