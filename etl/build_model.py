@@ -22,6 +22,7 @@ import milestone_dictionary
 from dictionary_config import DICTIONARY
 
 import glance_model
+import html_panels
 import motion_model
 import yoy_model
 
@@ -570,6 +571,8 @@ def main() -> None:
 
     # Page 06, Turnover in Motion, reuses page 05's whole-month measures.
     motion_model.install_model(DEFN, lambda *p: tag("motion", *p))
+    # The HTML panels on pages 01 and 02.
+    html_panels.install_model(DEFN, lambda *p: tag("html-panels", *p))
 
     # The Metric definitions page: descriptions for every measure, three calculated tables
     # over the model's own metadata, and the page's measure table. Last, so it sees it all.

@@ -137,18 +137,8 @@
           "type": "Image"
         },
         {
-          "name": "IconPeople.svg",
-          "path": "IconPeople.svg",
-          "type": "Image"
-        },
-        {
           "name": "IconPercent.svg",
           "path": "IconPercent.svg",
-          "type": "Image"
-        },
-        {
-          "name": "IconPersonPlus.svg",
-          "path": "IconPersonPlus.svg",
           "type": "Image"
         },
         {
