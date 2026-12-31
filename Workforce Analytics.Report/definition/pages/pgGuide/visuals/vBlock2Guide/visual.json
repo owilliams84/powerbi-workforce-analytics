@@ -346,7 +346,7 @@
                     }
                   },
                   {
-                    "value": "Hover a tenure band for median years at exit, or a department for its leavers and average headcount.",
+                    "value": "The bars follow the people hired in the year picked. Hover one for its figure.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

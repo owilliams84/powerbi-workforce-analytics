@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vRolling",
   "position": {
-    "x": 24,
+    "x": 940,
     "y": 284,
-    "z": 600,
-    "width": 900,
+    "z": 610,
+    "width": 476,
     "height": 300,
-    "tabOrder": 600
+    "tabOrder": 610
   },
   "visual": {
     "visualType": "lineChart",
@@ -455,7 +455,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Leavers in the twelve months to each month-end, over the average headcount across them'"
+                  "Value": "'Leavers in the twelve months to each month-end, over average headcount'"
                 }
               }
             },

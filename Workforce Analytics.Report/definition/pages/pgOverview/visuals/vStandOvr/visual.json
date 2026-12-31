@@ -107,7 +107,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3,000 people over five years, 1,533 of whom have left. Employed or left is decided by each person's own start and exit dates - the HR system's status field contradicts them for 1,146 people. Every figure follows the year slicer.",
+                    "value": "3,000 people over five years, 1,533 of whom have left. Employed or left is decided by each person's own start and exit dates - the HR system's status field contradicts them for 1,146 people. The cards show the last twelve months in view.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#3A3A3C"

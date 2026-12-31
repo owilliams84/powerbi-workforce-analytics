@@ -28,7 +28,9 @@ from dictionary_config import DICTIONARY
 import milestone_icons
 import milestone_pbir
 import glance_page
+import html_panels
 import milestone_html
+import milestone_kpi
 import motion_page
 import report_help as rh
 import yoy_page
@@ -507,21 +509,18 @@ def page_overview() -> tuple[dict, list[dict]]:
         "Workforce, August 2018 to August 2023",
         "3,000 people over five years, 1,533 of whom have left. Employed or left is decided by "
         "each person's own start and exit dates - the HR system's status field contradicts "
-        "them for 1,146 people. Every figure follows the year slicer.",
+        "them for 1,146 people. The cards show the last twelve months in view.",
         "01 / OVERVIEW",
     )
     v += year_controls("Ovr")
 
-    v.append(kpi_card("vKpiOvr", 24, 176, 1392, 92, 500, [
-        m("Headcount", "Headcount at period end"),
-        m("Joiners", "Joiners"),
-        m("Leavers", "Leavers"),
-        m("Annualised Turnover %", "Turnover, annualised"),
-        m("Early Leaver Share %", "Leavers in year one"),
-    ], icons=["people", "person-plus", "exit", "repeat", "stopwatch"]))
+    # Markup and measures in html_panels.py.
+    v.append(milestone_html.html(
+        "vKpiOvr", 24, 176, 1392, milestone_kpi.HEIGHT, 500, html_panels.ENTITY, html_panels.CARDS_MEASURE,
+        milestone_kpi.CSS, "Cards: headcount, joiners, leavers, turnover and the share who left in year one, each with the change on the year before and both years by month.", "Nothing matches these choices."))
 
     v.append(chart(
-        "vHeadcount", "lineChart", 24, 284, 900, 300, 600,
+        "vHeadcount", "lineChart", 24, 364, 900, 248, 600,
         column("Date", "Month Start", "Month"), [m("Headcount")],
         "Headcount at each month-end",
         "Builds for four years, peaks at the end of 2022, and falls through 2023 as leavers "
@@ -531,7 +530,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(table_visual(
-        "vYears", 940, 284, 476, 300, 610,
+        "vYears", 940, 364, 476, 248, 610,
         [
             column("Date", "Year"),
             m("Joiners", "Joiners"),
@@ -546,7 +545,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(chart(
-        "vFlows", "clusteredColumnChart", 24, 600, 452, 276, 620,
+        "vFlows", "clusteredColumnChart", 24, 628, 452, 248, 620,
         column("Date", "Year"), [m("Joiners"), m("Leavers")],
         "Joiners and leavers by year",
         "Leavers rise every year; in 2023 they overtake joiners",
@@ -556,7 +555,7 @@ def page_overview() -> tuple[dict, list[dict]]:
     ))
 
     v.append(table_visual(
-        "vDepts", 492, 600, 924, 276, 630,
+        "vDepts", 492, 628, 924, 248, 630,
         [
             column("Employee", "Department"),
             m("Headcount", "Headcount"),
@@ -594,23 +593,19 @@ def page_attrition() -> tuple[dict, list[dict]]:
         m("Voluntary Share %", "Voluntary"),
     ], icons=["exit", "repeat", "stopwatch", "hourglass", "percent"]))
 
-    v.append(chart(
-        "vRolling", "lineChart", 24, 284, 900, 300, 600,
-        column("Date", "Month Start", "Month"), [m("Turnover 12M %", "Turnover, rolling 12 months")],
-        "Rolling twelve-month turnover",
-        "Leavers in the twelve months to each month-end, over the average headcount across them",
-        sort=sort_by(column("Date", "Month Start"), "Ascending"),
-        colours=series_colour({"Metrics.Turnover 12M %": ACCENT}),
-    ))
+    # Of every 100 people hired, how many are still here: markup and measure in html_panels.py.
+    v.append(milestone_html.html(
+        "vStay", 24, 284, 900, 300, 600, html_panels.ENTITY, html_panels.STAY_MEASURE, html_panels.STAY_CSS,
+        "Bars: of every 100 people hired, how many are still employed each month for three years after joining.",
+        "Nobody was hired in this period."))
 
     v.append(chart(
-        "vTenure", "barChart", 940, 284, 476, 300, 610,
-        column("Employee", "Tenure Band"), [m("Leavers")],
-        "Leavers by length of service",
-        "Under a year is the largest band by a distance",
-        tooltips=[m("Median Tenure at Exit", "Median years")],
-        sort=sort_by(column("Employee", "Tenure Band"), "Ascending"),
-        colours=series_colour({"Metrics.Leavers": INK_FILL}), labels=data_labels(),
+        "vRolling", "lineChart", 940, 284, 476, 300, 610,
+        column("Date", "Month Start", "Month"), [m("Turnover 12M %", "Turnover, rolling 12 months")],
+        "Rolling twelve-month turnover",
+        "Leavers in the twelve months to each month-end, over average headcount",
+        sort=sort_by(column("Date", "Month Start"), "Ascending"),
+        colours=series_colour({"Metrics.Turnover 12M %": ACCENT}),
     ))
 
     v.append(chart(
@@ -889,8 +884,7 @@ PAGE_HELP = {
         "Who leaves, and how long had they stayed?",
         "Whoever owns hiring, onboarding and retention",
         ["Year dropdown filters the page.",
-         "Hover a tenure band for median years at exit, or a department for its leavers and "
-         "average headcount."]),
+         "The bars follow the people hired in the year picked. Hover one for its figure."]),
     "pgEngagement": (
         "How engaged are people, and where does training go?",
         "Owners of the survey and of training spend",
@@ -994,7 +988,7 @@ def help_masthead(slug: str, title: str, ref: str, period_measure: str | None = 
 def visual_titles(visuals: list[dict]) -> list[str]:
     """rh.chart_titles, widened: it skips clustered charts and titles that are measures."""
     rows = []
-    for v in visuals:
+    for v in milestone_kpi.titled(visuals, html_panels.HELP):
         vt = v["visual"]["visualType"]
         if not (vt.endswith("Chart") or vt in ("pivotTable", "tableEx")):
             continue
