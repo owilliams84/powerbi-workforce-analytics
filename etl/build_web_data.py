@@ -69,6 +69,23 @@ def main() -> None:
         ))
     out["by_year"] = years
 
+    # Page 06's dots: the same rate from whole months only, so 2023 stops at July and leaves out the
+    # leavers of 1 to 6 August that by_year counts. 2018 has no January, so it is not drawn.
+    moving = []
+    for y in sorted(snaps.year.unique()):
+        s = counts[counts.index.year == y]
+        if s.index.min().month != 1:
+            continue
+        gone = lv.Date[lv.Date.dt.year == y]
+        whole = int((gone <= s.index.max()).sum())
+        rate = whole * 12 / (s.mean() * len(s))
+        moving.append(dict(
+            year=int(y), to_month=s.index.max().strftime("%Y-%m"), leavers=whole,
+            leavers_after=int(len(gone) - whole), turnover=r(rate, 4),
+            per_100=min(100, int(100 * rate + 0.5)),
+        ))
+    out["turnover_whole_months"] = moving
+
     tenure = (lv.groupby(["TenureBand", "TenureBandSort"]).size().reset_index(name="leavers")
                 .sort_values("TenureBandSort"))
     out["leavers_by_tenure"] = [dict(band=b, leavers=int(n))
